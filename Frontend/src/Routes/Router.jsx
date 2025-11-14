@@ -12,6 +12,7 @@ import Resources from "../Pages/Resources";
 import About from "../Pages/About/About";
 import CareerTest from "../Components/Home/CareerTest";
 import Job_Details from "../Pages/About/Job_Details";
+import RoadmapGenerator from "../Pages/RoadmapGenerator";
 
 export const router = createBrowserRouter([
   {
@@ -62,6 +63,10 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path : 'roadmap',
+        element : <RoadmapGenerator></RoadmapGenerator>
+      }
     ],
   },
 ]);

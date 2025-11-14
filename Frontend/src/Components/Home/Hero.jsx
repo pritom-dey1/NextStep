@@ -1,9 +1,16 @@
-import React from "react";
+// Hero.jsx
+import React, { useState } from "react";
 import HeroImg from "../../assets/hero.png";
 import { NavLink } from "react-router-dom";
+import { BotMessageSquare } from "lucide-react";
+import CareerBotModal from "../../Pages/CareerBotModal";
+
+
 const Hero = () => {
+  const [showBot, setShowBot] = useState(false);
+
   return (
-    <div className="max-w-[1300px] mx-auto flex flex-col-reverse lg:flex-row items-center min-h-screen justify-between px-4 lg:px-0">
+    <div className="max-w-[1300px] mx-auto flex flex-col-reverse lg:flex-row items-center min-h-screen justify-between px-4 lg:px-0 relative">
       {/* Text Section */}
       <div className="flex flex-col gap-4 lg:w-[55%] w-full text-center lg:text-left">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[55px] uppercase font-medium leading-snug sm:leading-tight lg:leading-tight">
@@ -29,6 +36,17 @@ const Hero = () => {
           className="object-cover w-full max-w-[500px] sm:max-w-[600px] md:max-w-[700px] lg:max-w-full"
         />
       </div>
+
+      {/* CareerBot Icon */}
+      <div
+        onClick={() => setShowBot(true)}
+        className="fixed bottom-8 right-4 p-3 rounded-full cursor-pointer bg-[#0a65cc] shadow-lg hover:bg-blue-700 transition z-50"
+      >
+        <BotMessageSquare color="#ffffff" />
+      </div>
+
+      {/* CareerBot Modal */}
+      {showBot && <CareerBotModal onClose={() => setShowBot(false)} />}
     </div>
   );
 };

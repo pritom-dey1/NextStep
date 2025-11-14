@@ -39,7 +39,7 @@ export default function ExtractCVModal({ user, onClose }) {
 
   return (
     <>
-      <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-40 p-5 z-50">
+      <div className="fixed inset-0 flex justify-center items-center bg-black/60 p-5 z-50">
         <div className="bg-white p-6 rounded-xl w-full max-w-xl shadow-lg relative">
           <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 font-bold hover:text-gray-800">X</button>
           <h2 className="text-xl font-bold mb-4 text-center">Analyze CV & Extract Skills</h2>

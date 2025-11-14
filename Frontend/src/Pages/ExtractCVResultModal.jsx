@@ -6,7 +6,7 @@ export default function ExtractCVResultModal({ result, onClose }) {
   const paragraphs = result.split(/\n\s*\n/);
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center z-50 p-5">
+    <div className="fixed inset-0   flex justify-center items-center z-50 p-5">
       <div className="bg-white p-6 rounded-xl w-full max-w-2xl shadow-lg relative overflow-y-auto max-h-[80vh]">
         <button
           onClick={onClose}

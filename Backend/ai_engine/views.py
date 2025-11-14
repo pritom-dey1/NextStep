@@ -5,8 +5,7 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import torch
 import os
-import fitz  # PyMuPDF for PDF parsing
-
+import fitz  
 # Load AI model and tokenizer globally
 MODEL_NAME = "google/flan-t5-base"
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
