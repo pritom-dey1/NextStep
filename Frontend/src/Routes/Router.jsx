@@ -10,8 +10,6 @@ import Dashboard from "../Pages/Dashboard";
 import Jobs from "../Pages/Jobs";
 import Resources from "../Pages/Resources";
 import About from "../Pages/About/About";
-import CareerTest from "../Components/Home/CareerTest";
-import Job_Details from "../Pages/About/Job_Details";
 import RoadmapGenerator from "../Pages/RoadmapGenerator";
 
 export const router = createBrowserRouter([
@@ -32,18 +30,12 @@ export const router = createBrowserRouter([
         path: "/jobs",
         element: <Jobs></Jobs>,
       },
-      {
-        path: "/job-details",
-        element: <Job_Details></Job_Details>,
-      },
+   
       {
         path: "/resources",
         element: <Resources></Resources>,
       },
-      {
-        path: "/CareerTest",
-        element: <CareerTest></CareerTest>,
-      },
+
       {
         path: "/auth",
         element: <AuthLayout></AuthLayout>,
