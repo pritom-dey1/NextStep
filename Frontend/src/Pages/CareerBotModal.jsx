@@ -41,7 +41,6 @@ export default function CareerBotModal({ onClose }) {
   return (
     <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50 p-4">
       <div className="bg-white rounded-xl w-full max-w-md h-[80vh] flex flex-col shadow-lg relative">
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute top-3 right-3 font-bold text-gray-500 hover:text-gray-800 z-50"

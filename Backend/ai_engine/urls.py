@@ -3,4 +3,5 @@ from .views import ExtractSkillsAPIView
 
 urlpatterns = [
     path("extract-skills/", ExtractSkillsAPIView.as_view()),
+
 ]

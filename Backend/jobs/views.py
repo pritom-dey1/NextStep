@@ -28,32 +28,7 @@ class JobDetailAPIView(generics.RetrieveAPIView):
     serializer_class = JobSerializer
     lookup_field = 'id'
 
-# ---------------- Job Recommendations ----------------
-class JobRecommendationAPIView(APIView):
-    """
-    Recommend jobs based on logged-in user's skills and preferred career track.
-    """
-    permission_classes = [IsAuthenticated]
 
-    def get(self, request):
-        user = request.user
-        user_skills = getattr(user, 'skills', [])
-        preferred_track = getattr(user, 'preferred_career_track', None)
-
-        recommended_jobs = Job.objects.all()
-        if user_skills:
-            recommended_jobs = recommended_jobs.filter(
-                required_skills__overlap=user_skills  # Postgres ArrayField or JSONField
-            )
-        if preferred_track:
-            recommended_jobs = recommended_jobs.filter(track=preferred_track)
-
-        serializer = JobSerializer(recommended_jobs, many=True)
-        return Response({
-            "user_skills": user_skills,
-            "recommended_jobs_count": recommended_jobs.count(),
-            "recommended_jobs": serializer.data,
-        })
 
 # ---------------- Create Job ----------------
 class JobCreateAPIView(generics.CreateAPIView):
@@ -78,3 +53,32 @@ class JobFilterOptionsAPIView(APIView):
             "roles": sorted(list(roles)),
             "job_types": sorted(list(job_types)),
         })
+        
+class RelatedJobsAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        profile = getattr(user, "user_profile", None)
+
+        if not profile:
+            return Response([])
+
+        # Convert to lowercase
+        user_skills = {s.lower() for s in getattr(profile, "skills", [])}
+
+        if not user_skills:
+            return Response([])
+
+        related_jobs = []
+
+        for job in Job.objects.all():
+
+            required = {s.lower() for s in (job.required_skills or [])}
+
+            matched = user_skills.intersection(required)
+
+            if matched:
+                related_jobs.append(JobSerializer(job).data)
+
+        return Response(related_jobs)

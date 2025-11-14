@@ -8,6 +8,7 @@ class UserManager(BaseUserManager):
         email = self.normalize_email(email)
         user = self.model(email=email, full_name=full_name, **extra_fields)
         user.set_password(password)
+        user.is_verified = True  # OTP skip: user is verified by default
         user.save(using=self._db)
         return user
 
@@ -54,13 +55,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     bio = models.TextField(blank=True, null=True)
     
     cv_file = models.FileField(upload_to='cvs/', blank=True, null=True)
-    
     profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
-    is_verified = models.BooleanField(default=False)
-    email_otp = models.CharField(max_length=6, blank=True, null=True)
+    is_verified = models.BooleanField(default=True)  # OTP skip: always verified
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['full_name']

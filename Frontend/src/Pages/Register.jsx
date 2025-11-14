@@ -75,7 +75,7 @@ export default function Register() {
       console.log("User Registered:", res.data);
       setSuccess(true);
 
-      navigate("/auth/verify-otp", { state: { email: formData.email } });
+      navigate("/auth", { state: { email: formData.email } });
 
       setFormData({
         full_name: "",
