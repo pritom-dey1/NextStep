@@ -30,7 +30,6 @@ class ProfileUpdateView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-# ------------------- Registration / OTP / Login / Profile -------------------
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
@@ -79,7 +78,6 @@ class ProfileView(generics.RetrieveUpdateAPIView):
         return self.request.user
 
 
-# ------------------- Simplified Dashboard -------------------
 class DashboardAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -105,12 +103,10 @@ class DashboardAPIView(APIView):
             }
         }
 
-        # ------------------- Candidate Dashboard -------------------
         if user.user_type == 'candidate':
             matched_jobs = match_jobs_for_user(user)  
             response_data['matched_jobs'] = matched_jobs[:10]
 
-        # ------------------- Recruiter Dashboard -------------------
         if user.user_type == 'recruiter':
             posted_jobs = Job.objects.filter(created_by=user).order_by('-created_at')
             response_data['posted_jobs'] = JobSerializer(posted_jobs, many=True).data

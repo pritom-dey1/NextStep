@@ -17,9 +17,7 @@ from jobs.models import Job
 from jobs.serializers import JobSerializer
 
 class ExtractSkillsAPIView(APIView):
-    # Remove parser_classes if you don't send files
     def post(self, request, *args, **kwargs):
-        # Use stored CV file
         cv_file = getattr(request.user, "cv_file", None)
 
         if not cv_file:
@@ -29,7 +27,7 @@ class ExtractSkillsAPIView(APIView):
             text = ""
             if str(cv_file).endswith(".pdf"):
                 import fitz
-                doc = fitz.open(cv_file.path)   # ✅ use path
+                doc = fitz.open(cv_file.path)   
                 for page in doc:
                     text += page.get_text()
                 doc.close()
@@ -71,7 +69,6 @@ Languages: {data.get('languages', '')}
 Write the CV in a professional, clean format.
 """
 
-            # Generate using your existing local model
             inputs = tokenizer(prompt, return_tensors="pt", max_length=1024, truncation=True)
             outputs = model.generate(**inputs, max_length=512)
             cv_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
