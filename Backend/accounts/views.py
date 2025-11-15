@@ -3,7 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.tokens import RefreshToken
-
+from jobmatch.utils import match_jobs_for_user
 from .models import User
 from .serializers import RegisterSerializer, UserSerializer
 
@@ -86,10 +86,12 @@ class DashboardAPIView(APIView):
     def get(self, request):
         user = request.user
         profile = getattr(user, 'user_profile', None)
+
         user_skills = getattr(profile, 'skills', []) or []
         experience_level = getattr(profile, 'experience_level', "")
         preferred_track = getattr(profile, 'preferred_career_track', "")
 
+        # ------------------- User Profile -------------------
         response_data = {
             'user_type': user.user_type,
             'user_profile': {
@@ -103,9 +105,14 @@ class DashboardAPIView(APIView):
             }
         }
 
+        # ------------------- Candidate Dashboard -------------------
+        if user.user_type == 'candidate':
+            matched_jobs = match_jobs_for_user(user)  
+            response_data['matched_jobs'] = matched_jobs[:10]
+
         # ------------------- Recruiter Dashboard -------------------
         if user.user_type == 'recruiter':
-            posted_jobs = Job.objects.filter(created_by=user)
+            posted_jobs = Job.objects.filter(created_by=user).order_by('-created_at')
             response_data['posted_jobs'] = JobSerializer(posted_jobs, many=True).data
 
         return Response(response_data)

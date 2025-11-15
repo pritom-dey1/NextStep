@@ -14,6 +14,7 @@ JOB_TYPE_CHOICES = [
 ]
 
 class Job(models.Model):
+    track = models.CharField(max_length=100, blank=True, null=True)
     title = models.CharField(max_length=255)
     description = models.TextField()  # ✅ new
     company = models.CharField(max_length=255)
@@ -27,3 +28,10 @@ class Job(models.Model):
 
     def __str__(self):
         return f"{self.title} at {self.company}"
+class JobApplication(models.Model):
+    job = models.ForeignKey(Job, on_delete=models.CASCADE)
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    reason = models.TextField()
+    cv = models.FileField(upload_to="cv/")
+    created_at = models.DateTimeField(auto_now_add=True)

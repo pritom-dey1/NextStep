@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     'jobs',
     'resources',
     'django.contrib.admin',
+    'jobmatch',
     'corsheaders',
     'ai_engine',
     'django.contrib.auth',

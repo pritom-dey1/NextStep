@@ -47,3 +47,36 @@ class ExtractSkillsAPIView(APIView):
 
         except Exception as e:
             return Response({"error": str(e)}, status=500)
+class GenerateCVLocalAPIView(APIView):
+    def post(self, request, *args, **kwargs):
+
+        try:
+            data = request.data
+            print(data)
+
+           
+            prompt = f"""
+Generate a clean, professional CV based on the following information:
+
+Name: {data.get('name', '')}
+Email: {data.get('email', '')}
+Phone: {data.get('phone', '')}
+Skills: {data.get('skills', '')}
+Education: {data.get('education', '')}
+Experience: {data.get('experience', '')}
+Projects: {data.get('projects', '')}
+Certifications: {data.get('certifications', '')}
+Languages: {data.get('languages', '')}
+
+Write the CV in a professional, clean format.
+"""
+
+            # Generate using your existing local model
+            inputs = tokenizer(prompt, return_tensors="pt", max_length=1024, truncation=True)
+            outputs = model.generate(**inputs, max_length=512)
+            cv_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
+
+            return Response({"cv": cv_text})
+
+        except Exception as e:
+            return Response({"error": str(e)}, status=500)

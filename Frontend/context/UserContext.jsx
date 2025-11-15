@@ -4,7 +4,10 @@ import api from "../src/apis/axios";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem("user");
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
   const [loading, setLoading] = useState(true);
 
   const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
@@ -67,7 +70,9 @@ export const UserProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetchProfile();
+    // যদি user না থাকে, API call
+    if (!user) fetchProfile();
+    else setLoading(false);
   }, []);
 
   return (

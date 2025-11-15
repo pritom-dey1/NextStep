@@ -7,6 +7,7 @@ urlpatterns = [
     path('api/accounts/', include('accounts.urls')), 
     path('api/', include('api.urls')), 
     path("ai/", include("ai_engine.urls")),
+    path('api/jobmatch/', include('jobmatch.urls')),
     path("careerbot/", include("careerbot.urls")),
     path("roadmap/", include("roadmap.urls")),
 

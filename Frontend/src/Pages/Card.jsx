@@ -8,29 +8,30 @@ const Card = ({ job }) => {
 
   return (
     <section className="bg-white shadow-md rounded-xl p-5 mt-5 hover:shadow-xl transition duration-300">
+      {/* Top Section: Image + Title + Info */}
       <div className="flex flex-col md:flex-row items-center md:justify-between gap-4">
-        {/* Left Section: Image & Title */}
+        {/* Left: Image and Job Info */}
         <div className="flex items-center gap-4 w-full md:w-2/3">
           <img
             src={imageUrl}
             alt={job.title}
-            className="w-24 h-24 object-cover rounded-lg"
+            className="w-24 h-24 object-cover rounded-lg border"
           />
-          <div>
-            <div className="flex items-center gap-2">
-              <p className="text-sm text-gray-400">
-                {job.created_at
-                  ? formatDistanceToNow(new Date(job.created_at), { addSuffix: true })
-                  : ""}
-              </p>
-            </div>
+          <div className="flex flex-col">
+            <p className="text-sm text-gray-400">
+              {job.created_at
+                ? formatDistanceToNow(new Date(job.created_at), { addSuffix: true })
+                : ""}
+            </p>
             <h2 className="font-bold text-xl md:text-2xl mt-1">{job.title}</h2>
             <p className="text-gray-600">{job.company}</p>
-            <p className="text-gray-500 text-sm mt-1">{job.location || "Location not specified"}</p>
+            <p className="text-gray-500 text-sm mt-1">
+              {job.location || "Location not specified"}
+            </p>
           </div>
         </div>
 
-        {/* Right Section: Tags */}
+        {/* Right: Tags */}
         <div className="flex flex-wrap gap-2 md:gap-3 mt-3 md:mt-0">
           {job.experience_level && (
             <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
@@ -55,7 +56,7 @@ const Card = ({ job }) => {
         </div>
       </div>
 
-      {/* Bottom Section: Job Details button & optional salary */}
+      {/* Bottom Section: Apply / Details */}
       <div className="flex justify-between items-center mt-4">
         <Link to={`/jobs/${job.id}`}>
           <button className="bg-[#0a65cc] text-white px-4 py-2 rounded-md hover:bg-[#0851a5] transition">

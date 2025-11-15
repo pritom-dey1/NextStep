@@ -11,54 +11,50 @@ import Jobs from "../Pages/Jobs";
 import Resources from "../Pages/Resources";
 import About from "../Pages/About/About";
 import RoadmapGenerator from "../Pages/RoadmapGenerator";
+import JobDetails from "../Pages/JobDetails";
+import AppliedCandidates from "../Components/AppliedCandidates";
+import CVGenerator from "../Components/CVGenerator";
+
+
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Main></Main>,
+    element: <Main />,
     children: [
-      // { index: true, element: <Home></Home> },
+      { path: "/", element: <Home /> },
+      { path: "jobs/:id", element: <JobDetails /> },
+      { path: "about", element: <About /> },
+      { path: "jobs", element: <Jobs /> },
+      { path: "resources", element: <Resources /> },
+      { path: "roadmap", element: <RoadmapGenerator /> },
+
       {
-        path: "/",
-        element: <Home></Home>,
-      },
-      {
-        path: "/about",
-        element: <About></About>,
-      },
-      {
-        path: "/jobs",
-        element: <Jobs></Jobs>,
-      },
-   
-      {
-        path: "/resources",
-        element: <Resources></Resources>,
+        path: "auth",
+        element: <AuthLayout />,
+        children: [
+          { index: true, element: <Login /> },
+          { path: "verify-otp", element: <VerifyOTP /> },
+          { path: "register", element: <Register /> },
+        ],
       },
 
       {
-        path: "/auth",
-        element: <AuthLayout></AuthLayout>,
+        path: "dashboard",
+        element: <DashboardLayout />,
         children: [
-          { index: true, element: <Login></Login> },
-          { path: "verify-otp", element: <VerifyOTP></VerifyOTP> },
-          { path: "Register", element: <Register></Register> },
-        ],
-      },
-      {
-        path: "/dashboard",
-        element: <DashboardLayout></DashboardLayout>,
-        children: [
+          { index: true, element: <Dashboard /> },
           {
-            index: true,
-            element: <Dashboard></Dashboard>,
+            path: "recruiter/applied",
+            element: <AppliedCandidates></AppliedCandidates>
           },
+          {
+            path : 'cv-generator',
+            element : <CVGenerator></CVGenerator>
+          }
         ],
       },
-      {
-        path : 'roadmap',
-        element : <RoadmapGenerator></RoadmapGenerator>
-      }
+
     ],
   },
 ]);

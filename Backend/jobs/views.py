@@ -1,6 +1,8 @@
 from rest_framework import generics, filters, permissions
-from .models import Job
-from .serializers import JobSerializer
+from .models import Job,JobApplication
+from .serializers import JobSerializer,JobApplicationSerializer
+from rest_framework.viewsets import ModelViewSet
+
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated , AllowAny
@@ -82,3 +84,16 @@ class RelatedJobsAPIView(APIView):
                 related_jobs.append(JobSerializer(job).data)
 
         return Response(related_jobs)
+class JobApplicationViewSet(ModelViewSet):
+    queryset = JobApplication.objects.all()
+    serializer_class = JobApplicationSerializer
+
+class AllJobApplicationsAPIView(generics.ListAPIView):
+    serializer_class = JobApplicationSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.user_type == "recruiter":
+            return JobApplication.objects.filter(job__created_by=user)
+        return JobApplication.objects.none()
